@@ -45,6 +45,11 @@ def parse_args():
         help="Model to evaluate, provide a repo name in Hugging Face hub or a local path",
     )
     parser.add_argument(
+        "--tokenizer",
+        default="codeparrot/codeparrot-small",
+        help="Model to evaluate, provide a repo name in Hugging Face hub or a local path",
+    )
+    parser.add_argument(
         "--modeltype",
         default="causal",
         help="AutoModel to use, it can be causal or seq2seq",
@@ -321,7 +326,7 @@ def main():
         if args.left_padding:
             # left padding is required for some models like chatglm3-6b
             tokenizer = AutoTokenizer.from_pretrained(
-                args.model,
+                args.tokenizer,
                 revision=args.revision,
                 trust_remote_code=args.trust_remote_code,
                 token=args.use_auth_token,
@@ -330,7 +335,7 @@ def main():
         else:
             # used by default for most models
             tokenizer = AutoTokenizer.from_pretrained(
-                args.model,
+                args.tokenizer,
                 revision=args.revision,
                 trust_remote_code=args.trust_remote_code,
                 token=args.use_auth_token,
