@@ -110,6 +110,11 @@ def parse_args():
         help="Load model in 8bit",
     )
     parser.add_argument(
+        "--add_bos_token",
+        action="store_true",
+        help="Whether to add the beginning-of-sequence token when tokenizing",
+    )
+    parser.add_argument(
         "--load_in_4bit",
         action="store_true",
         help="Load model in 4bit",
@@ -331,6 +336,7 @@ def main():
                 trust_remote_code=args.trust_remote_code,
                 token=args.use_auth_token,
                 padding_side="left",  
+                add_bos_token=args.add_bos_token
             )
         else:
             # used by default for most models
@@ -341,6 +347,7 @@ def main():
                 token=args.use_auth_token,
                 truncation_side="left",
                 padding_side="right",  
+                add_bos_token=args.add_bos_token
             )
         if not tokenizer.eos_token:
             if tokenizer.bos_token:
