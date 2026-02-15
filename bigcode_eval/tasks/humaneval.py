@@ -64,9 +64,10 @@ class GeneralHumanEval(Task):
     def get_prompt(self, doc):
         """Builds the prompt for the LM to generate from."""
         if self.strip_prompt:
-            return doc["prompt"].strip()
+            prompt=doc["prompt"].strip()
         else:
-            return doc["prompt"]
+            prompt=doc["prompt"]
+        return f"{prompt}\nHere is the completed function:\n\n```python\n"
 
     def get_reference(self, doc):
         """Builds the reference solution for the doc (sample from the test dataset)."""
