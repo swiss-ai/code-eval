@@ -421,7 +421,7 @@ def main():
                 # Extract code first
                 if intermediate_generations is not None:
                     intermediate_generations = [
-                        [extract_code(code) if code else None for code in task_gen]
+                        [extract_code(code + "```") if code else None for code in task_gen]
                         for task_gen in intermediate_generations
                     ]
 
