@@ -2,7 +2,7 @@ import os
 import fnmatch
 import json
 import warnings
-
+import re
 import datasets
 import torch
 import transformers
@@ -18,6 +18,17 @@ from bigcode_eval.arguments import EvalArguments
 from bigcode_eval.evaluator import Evaluator
 from bigcode_eval.tasks import ALL_TASKS
 
+def extract_code(text):
+    """
+    Extracts code inside Markdown code blocks.
+    Returns the concatenation of all code blocks found.
+    """
+    # Matches ```lang ... ``` or ``` ... ```
+    code_blocks = re.findall(r"```(?:\w+)?\n(.*?)```", text, re.DOTALL)
+    if code_blocks:
+        return code_blocks[-1].strip()
+    else:
+        return text
 
 class MultiChoice:
     def __init__(self, choices):
@@ -407,6 +418,13 @@ def main():
                         save_references_path,
                     )
             else:
+                # Extract code first
+                if intermediate_generations is not None:
+                    intermediate_generations = [
+                        [extract_code(code) if code else None for code in task_gen]
+                        for task_gen in intermediate_generations
+                    ]
+
                 results[task] = evaluator.evaluate(
                     task, intermediate_generations=intermediate_generations
                 )
